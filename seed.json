@@ -1,0 +1,67 @@
+{
+ "settings": {
+  "brand": "Ornate Jewels",
+  "tagline": "Near to Real",
+  "whatsapp": "",
+  "instagram": "https://www.instagram.com/ornate_.jewels/",
+  "about": "Every piece at Ornate Jewels is chosen with love and made to be worn, gifted and treasured. Message us on WhatsApp to order, ask for customisation or see more designs."
+ },
+ "products": [
+  {
+   "id": "pmxw4bx59",
+   "name": "ajnj",
+   "category": "necklace",
+   "price": 1000,
+   "description": "",
+   "images": [],
+   "featured": false,
+   "soldOut": false,
+   "newArrival": false
+  },
+  {
+   "id": "s1",
+   "name": "Sample Pearl Drop Earrings",
+   "category": "Earrings",
+   "price": 899,
+   "description": "Sample product. Edit or delete me from the admin panel.",
+   "images": [],
+   "featured": true,
+   "soldOut": false,
+   "newArrival": false
+  },
+  {
+   "id": "s2",
+   "name": "Sample Kundan Necklace Set",
+   "category": "Necklaces",
+   "price": 2499,
+   "description": "Sample product. Edit or delete me from the admin panel.",
+   "images": [],
+   "featured": false,
+   "soldOut": false,
+   "newArrival": false
+  },
+  {
+   "id": "s3",
+   "name": "Sample Gold-Tone Bangles",
+   "category": "Bangles",
+   "price": 1299,
+   "description": "Sample product. Edit or delete me from the admin panel.",
+   "images": [],
+   "featured": false,
+   "soldOut": false,
+   "newArrival": false
+  },
+  {
+   "id": "s4",
+   "name": "Sample Solitaire Ring",
+   "category": "Rings",
+   "price": 749,
+   "description": "Sample product. Edit or delete me from the admin panel.",
+   "images": [],
+   "featured": false,
+   "soldOut": true,
+   "newArrival": false
+  }
+ ],
+ "videos": []
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store admin</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
+
+:root{color-scheme:light;--bg:#fbf7ec;--surface:#fffdf7;--ink:#2a2118;--mute:#7a6e5c;--gold:#a8812f;--gold2:#8a6a24;--line:#e6dcc3;--wa:#1fa855;--shadow:0 14px 34px rgba(90,65,20,.12);
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(ellipse at 15% 0,rgba(255,255,255,.9),transparent 55%),radial-gradient(ellipse at 95% 35%,rgba(212,175,106,.12),transparent 50%),repeating-linear-gradient(45deg,rgba(168,129,47,.05) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(168,129,47,.05) 0 1px,transparent 1px 22px);background-attachment:fixed;color:var(--ink);font:400 16px/1.6 var(--sans)}
+.sec-h h2::after{content:"";display:block;width:64px;height:2px;margin-top:10px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card:hover{border-color:var(--gold)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:12px}
+.logo img{height:60px;width:auto}.hlogo{height:190px;width:auto;margin:0 auto 6px}
+.lbox{max-width:420px;margin:0 auto;text-align:left}.lbox .btn{width:100%;margin-top:16px}
+.logo{font:600 26px var(--serif);letter-spacing:.18em;text-decoration:none}.logo i{color:var(--gold);font-style:normal;margin-right:8px}
+.nav a.lnk{font-size:14px;color:var(--mute);text-decoration:none;margin-left:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 14px var(--sans);cursor:pointer;text-decoration:none;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}.btn.sm{padding:9px 16px;font-size:13px}.btn.red{border-color:#b3261e;color:#b3261e;background:transparent}
+.hero{padding:clamp(56px,10vw,120px) 0;text-align:center;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--gold) 16%,transparent),transparent 65%)}
+.eyebrow{letter-spacing:.3em;font-size:12px;text-transform:uppercase;color:var(--gold2)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+.hero h1{font-size:clamp(40px,7vw,80px);line-height:1.05;margin:14px auto 18px;max-width:14ch;background:linear-gradient(180deg,#b8913f,#7a5c1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:46ch;margin:0 auto 28px}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:56px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-h h2{font-size:clamp(30px,4vw,44px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{white-space:nowrap;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.search{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:400 14px var(--sans);min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.35s;opacity:0;transform:translateY(18px)}
+.card.in{opacity:1;transform:none}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.ph{aspect-ratio:4/5;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 25%,var(--surface)),var(--surface));display:grid;place-items:center;font-size:40px;color:var(--gold);position:relative;overflow:hidden;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover .ph img{transform:scale(1.06)}
+.tag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);font-size:11px;padding:4px 10px;border-radius:999px;letter-spacing:.06em}
+.info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.info h3{font-size:22px;line-height:1.2;cursor:pointer}
+.price{font-weight:600;color:var(--gold2)}
+.acts{margin-top:auto;padding-top:10px;display:flex;gap:8px}.acts .btn{flex:1}
+.empty{text-align:center;color:var(--mute);padding:60px 0}
+.about{background:var(--surface);border-block:1px solid var(--line);text-align:center}
+.about p{max-width:60ch;margin:14px auto 22px;color:var(--mute)}
+footer{padding:36px 0;text-align:center;color:var(--mute);font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(15,10,5,.6);z-index:50;display:none;overflow:auto;padding:max(20px,env(safe-area-inset-top,0px)) 16px 20px}
+.ov.open{display:block}
+.modal{background:var(--surface);max-width:960px;margin:0 auto;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;position:relative}
+.modal .g{background:var(--bg)}.modal .g .main{aspect-ratio:4/5;width:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;padding:8px;overflow-x:auto}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}.thumbs img.on{border-color:var(--gold)}
+.modal .d{padding:32px;display:flex;flex-direction:column;gap:12px}.modal h2{font-size:38px;line-height:1.1}.modal .desc{color:var(--mute);white-space:pre-line}
+.x{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+.panel{max-width:760px;margin:0 auto;background:var(--surface);border-radius:20px;padding:24px;position:relative}
+.panel h2{font-size:32px;margin-bottom:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 15px var(--sans)}
+textarea{min-height:110px;resize:vertical}
+.arow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.arow img,.arow .z{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--bg);flex:none}.arow .n{flex:1;min-width:0}
+.ithumb{display:inline-block;position:relative;margin:6px 6px 0 0}.ithumb img{width:70px;height:70px;object-fit:cover;border-radius:8px}.ithumb b{position:absolute;top:-6px;right:-6px;background:#b3261e;color:#fff;width:20px;height:20px;border-radius:50%;text-align:center;font-size:13px;line-height:20px;cursor:pointer}
+.msg{font-size:13px;color:var(--gold2);margin-top:8px}
+@media(max-width:760px){.modal{grid-template-columns:1fr}.nav a.lnk{display:none}.row2{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:14px}.info h3{font-size:18px}.acts{flex-direction:column}.modal .d{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const LOGO='/logo.webp?v=3';
+const AP=location.pathname.replace(/\/+$/,'');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'\u20B9'+Number(n||0).toLocaleString('en-IN');
+const okImg=i=>typeof i==='string'&&/^\/uploads\/[a-f0-9]+\.jpg$/.test(i);
+const root=$('#root');let S=null,ed=null,note='',view='list',testLogin=false,adminId='';
+const api=(p,o={})=>fetch(AP+'/api/'+p,{cache:'no-store',...o});
+const post=(p,d)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d||{})});
+// Standardises every photo: fixed 4:5 canvas, the WHOLE item stays visible, equal padding on all sides
+async function shrink(file){
+  const W=900,H=1125,PAD=0.08,BG='#fffdf7';            // final size 900x1125, 8% padding, ivory-white background
+  const b=await createImageBitmap(file);
+  const k=Math.min(W*(1-2*PAD)/b.width,H*(1-2*PAD)/b.height,2);   // fit fully inside the padded area (never enlarge more than 2x)
+  const w=Math.round(b.width*k),h=Math.round(b.height*k);
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');x.fillStyle=BG;x.fillRect(0,0,W,H);
+  x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  x.drawImage(b,Math.round((W-w)/2),Math.round((H-h)/2),w,h);
+  return c.toDataURL('image/jpeg',0.88);
+}
+const shell=h=>{root.innerHTML='<div class="hero" style="padding:32px 0;min-height:100vh"><div class="wrap">'+h+'</div></div>'};
+function loginView(msg='',idv=''){
+  shell('<img class="hlogo" style="height:110px" src="'+LOGO+'" alt=""><h2 style="font-size:34px;margin-bottom:14px">Store admin</h2><div class="panel lbox"><label>Admin ID</label><input id="l_id" autocomplete="username" value="'+esc(idv)+'"><label>Password</label><input id="l_pw" type="password" autocomplete="current-password"><button class="btn" id="l_go">Sign in</button><div class="msg">'+esc(msg)+'</div></div>');
+}
+function listView(){
+  shell('<div class="panel" style="text-align:left"><h2>Owner dashboard</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="anew">+ Add product</button><button class="btn ghost sm" id="aset">Store settings</button><a class="btn ghost sm" href="/" target="_blank" rel="noopener">View website</a><button class="btn ghost sm" id="apw">Change password</button><button class="btn ghost sm" id="alogout">Sign out</button></div><div class="msg">'+esc(note)+'</div>'+(testLogin?'<div class="msg" style="color:#b3261e;font-weight:600">You are using the TEST login. Please press Change password now and choose your own.</div>':'')
+  +(S.products.map(p=>'<div class="arow">'+(first(p)?'<img src="'+first(p)+'" alt="">':'<div class="z"></div>')+'<div class="n"><b>'+esc(p.name)+'</b><br><span class="cat">'+esc(p.category)+' \u00B7 '+money(p.price)+'</span></div><button class="btn ghost sm" data-ae="'+esc(p.id)+'">Edit</button><button class="btn red sm" data-ad="'+esc(p.id)+'">Delete</button></div>').join('')||'<div class="empty">No products yet.</div>')+'</div>');
+}
+const first=p=>(p.images||[]).find(okImg)||'';
+function formView(){
+  if(ed==='password'){
+    shell('<div class="panel" style="text-align:left"><h2>Change admin password</h2><label>Current password</label><input id="p_cur" type="password" autocomplete="current-password"><label>Admin ID (change only if you want a new one)</label><input id="p_id" autocomplete="username" value="'+esc(adminId)+'"><label>New password (at least 10 characters)</label><input id="p_new" type="password" autocomplete="new-password"><label>Type the new password again</label><input id="p_cf" type="password" autocomplete="new-password"><div class="msg">Spaces are ignored. After saving, the new password is your password from now on. It is remembered after restarts and your other devices are signed out.</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="asavepw">Save new password</button><button class="btn ghost" id="acancel">Cancel</button></div><div class="msg" id="amsg"></div></div>');return}
+  if(ed==='settings'){const s=S.settings;
+    shell('<div class="panel" style="text-align:left"><h2>Store settings</h2><label>Brand name</label><input id="f_brand" value="'+esc(s.brand)+'"><label>Tagline (used for Google; the logo already shows Near to Real)</label><input id="f_tag" value="'+esc(s.tagline)+'"><label>Instagram URL (https://...)</label><input id="f_ig" value="'+esc(s.instagram)+'"><label>About text</label><textarea id="f_about">'+esc(s.about)+'</textarea><div class="msg">The WhatsApp number is set in the website code (see README).</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="asaveset">Save</button><button class="btn ghost" id="acancel">Cancel</button></div><div class="msg" id="amsg"></div></div>');return}
+  const p=ed,cl=[...new Set(S.products.map(x=>x.category).filter(Boolean))];
+  shell('<div class="panel" style="text-align:left"><h2>'+(p.isNew?'Add product':'Edit product')+'</h2><label>Product name</label><input id="f_name" maxlength="90" value="'+esc(p.name)+'"><div class="row2"><div><label>Category</label><input id="f_cat" list="cl" maxlength="40" value="'+esc(p.category)+'"><datalist id="cl">'+cl.map(c=>'<option value="'+esc(c)+'">').join('')+'</datalist></div><div><label>Price (INR)</label><input id="f_price" type="number" min="0" value="'+esc(p.price)+'"></div></div><label>Description</label><textarea id="f_desc" maxlength="1500">'+esc(p.description)+'</textarea><label>Photos (up to 4, first is the cover)</label><input id="f_img" type="file" accept="image/*" multiple><div>'+(p.images||[]).filter(okImg).map((m,i)=>'<span class="ithumb"><img src="'+m+'" alt=""><b data-rm="'+i+'">\u00D7</b></span>').join('')+'</div><label><input type="checkbox" id="f_feat" style="width:auto" '+(p.featured?'checked':'')+'> Bestseller</label><label><input type="checkbox" id="f_new" style="width:auto" '+(p.newArrival?'checked':'')+'> New arrival</label><label><input type="checkbox" id="f_sold" style="width:auto" '+(p.soldOut?'checked':'')+'> Sold out</label><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="asave">Save</button><button class="btn ghost" id="acancel">Cancel</button></div><div class="msg" id="amsg"></div></div>');
+}
+function readForm(){ed.name=$('#f_name').value.trim();ed.category=$('#f_cat').value.trim()||'Jewellery';ed.price=Number($('#f_price').value)||0;ed.description=$('#f_desc').value.trim();ed.featured=$('#f_feat').checked;ed.newArrival=$('#f_new').checked;ed.soldOut=$('#f_sold').checked}
+async function save(msg){
+  const m=$('#amsg');if(m)m.textContent='Saving...';
+  const r=await post('store',S);
+  if(r.status===401){loginView('Session expired. Please sign in again.');return false}
+  if(!r.ok){if(m)m.textContent='Save failed.';return false}
+  ed=null;note=msg;listView();return true;
+}
+document.addEventListener('click',async e=>{
+  const t=e.target,id=t.id,msg=m=>{const a=$('#amsg');if(a)a.textContent=m};
+  if(id==='l_go'){const idv=$('#l_id').value,r=await post('login',{id:idv,password:$('#l_pw').value});
+    if(r.ok){await boot();return}loginView(r.status===429?'Too many attempts. Try again in 15 minutes.':'Incorrect ID or password.',idv);return}
+  if(id==='alogout'){await post('logout');S=null;loginView();return}
+  if(id==='anew'){ed={isNew:true,id:'p'+Date.now().toString(36),name:'',category:'',price:'',description:'',images:[],featured:false,soldOut:false,newArrival:false};formView();return}
+  if(id==='apw'){ed='password';formView();return}
+  if(id==='asavepw'){
+    const mm=$('#amsg'),cur=$('#p_cur').value,nid=$('#p_id').value,np=$('#p_new').value,cf=$('#p_cf').value;
+    if(!cur){mm.textContent='Please type your current password.';return}
+    if(np!==cf){mm.textContent='The two new passwords are different.';return}
+    if(np.replace(/\s/g,'').length<10){mm.textContent='The new password must be at least 10 characters.';return}
+    mm.textContent='Saving...';
+    const r=await post('password',{current:cur,newId:nid,newPassword:np});
+    if(r.status===401){loginView('Session expired. Please sign in again.');return}
+    let j={};try{j=await r.json()}catch(e){}
+    if(!r.ok){mm.textContent=j.error||'Could not change the password.';return}
+    adminId=nid.replace(/\s/g,'').toLowerCase();testLogin=false;ed=null;note='Password changed. Use the new password the next time you sign in. Your other devices were signed out.';listView();return}
+  if(id==='aset'){ed='settings';formView();return}
+  if(id==='acancel'){ed=null;note='';listView();return}
+  if(t.dataset.ae){ed=JSON.parse(JSON.stringify(S.products.find(p=>p.id===t.dataset.ae)));formView();return}
+  if(t.dataset.ad){if(t.dataset.sure){S.products=S.products.filter(p=>p.id!==t.dataset.ad);await save('Product deleted. The website is updated.');return}t.dataset.sure=1;t.textContent='Sure?';return}
+  if(t.dataset.rm!==undefined){readForm();ed.images.splice(+t.dataset.rm,1);formView();return}
+  if(id==='asaveset'){const s=S.settings;s.brand=$('#f_brand').value.trim()||s.brand;s.tagline=$('#f_tag').value.trim();s.instagram=$('#f_ig').value.trim();s.about=$('#f_about').value.trim();await save('Settings saved. The website is updated.');return}
+  if(id==='asave'){readForm();if(!ed.name)return msg('Please enter a product name.');if($('#f_price').value==='')return msg('Please enter a price.');
+    const {isNew,...rec}=ed,i=S.products.findIndex(p=>p.id===rec.id);if(i>=0)S.products[i]=rec;else S.products.unshift(rec);await save('Saved. The website is updated.')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='l_pw')$('#l_go').click()});
+document.addEventListener('change',async e=>{
+  if(e.target.id!=='f_img'||!ed)return;readForm();
+  for(const f of [...e.target.files]){
+    if(ed.images.length>=4){$('#amsg').textContent='Maximum 4 photos per product.';break}
+    try{$('#amsg').textContent='Uploading '+f.name+'...';const r=await post('upload',{data:await shrink(f)});if(r.status===401){loginView('Session expired.');return}if(!r.ok)throw new Error('upload failed');ed.images.push((await r.json()).url)}
+    catch(x){$('#amsg').textContent='Could not upload that image.';return}
+  }formView();
+});
+async function boot(){
+  let me={};try{me=await (await api('me')).json()}catch(e){}
+  if(!me.admin){loginView();return}
+  testLogin=!!me.testLogin;adminId=me.id||'';
+  try{S=await (await fetch('/api/store',{cache:'no-store'})).json()}catch(e){loginView('Cannot load the store.');return}
+  S.videos=S.videos||[];
+  listView();
+}
+boot();
+/* ---- auto sign-out after 30 seconds of inactivity ---- */
+const IDLE_MS=30*1000;
+let lastActive=Date.now();
+['mousemove','mousedown','keydown','touchstart','scroll','click'].forEach(ev=>document.addEventListener(ev,()=>{lastActive=Date.now()},{passive:true,capture:true}));
+setInterval(async()=>{
+  if(!S||$('#l_go'))return;
+  if(Date.now()-lastActive>IDLE_MS){S=null;ed=null;try{await post('logout')}catch(e){}loginView('You were signed out after 30 seconds of inactivity.')}
+},1000);
+</script>
+</body></html>
